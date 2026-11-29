@@ -14,11 +14,20 @@ end
 -- but I've had 'table.new' in my code for a very very very long time (decade+)
 -- so how should I mix these up?
 
--- vanilla compat for luajit table.clear
-if not table.clear then
+if table.clear then
+	-- if we're in luajit with table.clear then use it for cleari as well,
+	-- because luajit's table.clear is faster than integer-key-clear (right?)
+	table.cleari = table.clear
+else
+	-- vanilla compat for luajit table.clear
 	function table:clear()
 		for k in pairs(self) do
 			self[k] = nil
+		end
+	end
+	function table:cleari()
+		for i=#self,1,-1 do
+			self[i] = nil
 		end
 	end
 end
