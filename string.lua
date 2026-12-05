@@ -156,7 +156,7 @@ function string.hex(s, uppercase)
 end
 
 function string.unhex(h)
-	if bit.band(#h, 1) == 1
+	if #h & 1 == 1
 	or h:find'[^0-9a-fA-F]'
 	then
 		return nil, "string is not hex"
