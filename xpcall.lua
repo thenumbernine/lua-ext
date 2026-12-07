@@ -58,4 +58,6 @@ return function(env)
 		end
 		env.xpcall = newxpcall
 	end
+
+	return env.xpcall
 end
