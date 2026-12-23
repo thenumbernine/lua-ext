@@ -126,10 +126,10 @@ TODO for the following, maybe table() should be replaced with setmetatable({}, g
 
 -- cb(value, key, newtable) returns newvalue[, newkey]
 -- nil newkey means use the old key
-function table:map(cb)
+function table:map(cb, ...)
 	local t = table()
 	for k,v in pairs(self) do
-		local nv, nk = cb(v,k,t)
+		local nv, nk = cb(v, k, t, ...)
 		if nk == nil then nk = k end
 		t[nk] = nv
 	end
@@ -138,11 +138,11 @@ end
 
 -- cb(value, key, newtable) returns newvalue[, newkey]
 -- nil newkey means use the old key
-function table:mapi(cb)
+function table:mapi(cb, ...)
 	local t = table()
 	for k=1,#self do
 		local v = self[k]
-		local nv, nk = cb(v,k,t)
+		local nv, nk = cb(v, k, t, ...)
 		if nk == nil then nk = k end
 		t[nk] = nv
 	end
@@ -151,10 +151,10 @@ end
 
 -- f is a callback.
 -- if f(value, key) returns true then the key/value is kept, otherwise it is removed.
-function table:filter(f)
+function table:filter(f, ...)
 	local t = table()
 	for k,v in pairs(self) do
-		if f(v,k) then
+		if f(v, k, ...) then
 			t[k] = v
 		end
 	end
@@ -162,10 +162,10 @@ function table:filter(f)
 end
 
 -- filter-for-ipairs.  re-inserts entries that pass the filter, such that the input is assumed to be sequential, and the output will be sequential as well.
-function table:filteri(f)
+function table:filteri(f, ...)
 	local t = table()
 	for k,v in ipairs(self) do
-		if f(v,k) then
+		if f(v, k, ...) then
 			t:insert(v)
 		end
 	end
@@ -190,10 +190,10 @@ end
 
 -- should we also return value, key to match map, sup, and inf?
 --   that seems redundant if it's find-by-value ...
-function table:find(value, eq)
+function table:find(value, eq, ...)
 	if eq then
 		for k,v in pairs(self) do
-			if eq(v, value) then return k, v end
+			if eq(v, value, ...) then return k, v end
 		end
 	else
 		for k,v in pairs(self) do
@@ -202,10 +202,10 @@ function table:find(value, eq)
 	end
 end
 
-function table:findi(value, eq)
+function table:findi(value, eq, ...)
 	if eq then
 		for k,v in ipairs(self) do
-			if eq(v, value) then return k, v end
+			if eq(v, value, ...) then return k, v end
 		end
 	else
 		for k,v in ipairs(self) do

@@ -268,13 +268,13 @@ Notice that tables created with `table()` / `table.new()`, i.e. tables with `tab
 
 `table.removeKeys(t, k1, k2, ...)` = Remove the specified keys from the table.
 
-`table.map(t, callback)` = Creates and returns a new table. The new table is formed by iterating through the elements of the table, calling `callback(value, key, newtable)`.  If callback returns zero or one values then this is assumed to be the new value for the associated key in the new table.  If callback returns two values then this is assumed to be the new value and key in the new table.
+`table.map(t, callback, ...)` = Creates and returns a new table. The new table is formed by iterating through the elements of the table, calling `callback(value, key, newtable, ...)`.  If callback returns zero or one values then this is assumed to be the new value for the associated key in the new table.  If callback returns two values then this is assumed to be the new value and new key in the new table.
 
-`table.mapi(t, callback)` = Same as `table.map`, but only iterates through the `ipairs` keys.
+`table.mapi(t, callback, ...)` = Same as `table.map`, but only iterates through the `ipairs` keys.
 
-`table.filter(t, callback)` = Returns a new table formed by iterating through all keys of table `t` using `pairs` and calling the callback.  If the callback returns false then the key/value is excluded from the new table, otherwise it is included.
+`table.filter(t, callback, ...)` = Returns a new table formed by iterating through all keys of table `t` using `pairs` and calling the callback.  If the callback returns false then the key/value is excluded from the new table, otherwise it is included.  The callback is invoked `callback(value, key, ...)`.
 
-`table.filteri(t, callback)` = Returns a new table formed by iterating through all keys of table `t` using `ipairs` and calling the callback.  If the callback returns false then the key/value is excluded from the new table, otherwise it is inserted using `table.insert`.
+`table.filteri(t, callback, ...)` = Returns a new table formed by iterating through all keys of table `t` using `ipairs` and calling the callback.  If the callback returns false then the key/value is excluded from the new table, otherwise it is inserted using `table.insert`.  The callback is invoked `callback(value, index, ...)`.
 
 `table.keys(t)` = Returns a new table of the enumerated keys of `t` in the order that `pairs` provides them.
 
@@ -282,9 +282,9 @@ Notice that tables created with `table()` / `table.new()`, i.e. tables with `tab
 
 `table.kvpairs(t)` = Returns a new table containing a list of `{[key] = value}` for each key/value pair within `t`.  Intended for use with `next()`.
 
-`table.find(t, value, callback)` = Returns the key and value of the results of finding a value in a table `t` using `pairs`.  If `callback` is not provided then the table is searched for `value`, and matching is tested with ==.  If `callback` is provided then it is called for each i'th value in the table as `callback(ithValue, value)`.  If it returns true then this element is considered to be matching.
+`table.find(t, value, callback, ...)` = Returns the key and value of the results of finding a value in a table `t` using `pairs`.  If `callback` is not provided then the table is searched for `value`, and matching is tested with ==.  If `callback` is provided then it is called for each i'th value in the table as `callback(value, key, ...)`.  If it returns true then this element is considered to be matching.
 
-`table.findi(t, value, callback)` = Returns the key and value of the results of finding a value in a table `t` using `ipairs`.  If `callback` is not provided then the table is searched for `value`, and matching is tested with ==.  If `callback` is provided then it is called for each i'th value in the table as `callback(ithValue, value)`.  If it returns true then this element is considered to be matching.
+`table.findi(t, value, callback, ...)` = Returns the key and value of the results of finding a value in a table `t` using `ipairs`.  If `callback` is not provided then the table is searched for `value`, and matching is tested with ==.  If `callback` is provided then it is called for each i'th value in the table as `callback(value, index, ...)`.  If it returns true then this element is considered to be matching.
 
 `table.insertUnique(t, value, callback)` = Inserts a value into a vable only if it does not already exist in the table (using `table.find`).  If `callback` is provided then it is used as the callback in `table.find`.
 
